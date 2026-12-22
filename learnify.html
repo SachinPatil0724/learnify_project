@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Learnify - Online Learning System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --purple: #7046ed;
+    --orange: #ff9850;
+    --dark: #19162e;
+    --gray: #77738c;
+    --light: #f7f4ff;
+    --border: #ebe6f7;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--dark);
+    background: #fff;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px #17152d0c;
+}
+
+.nav-container {
+    width: 90%;
+    max-width: 1350px;
+    margin: auto;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 800;
+    color: var(--purple);
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: var(--purple);
+}
+
+.button {
+    display: inline-block;
+    background: var(--purple);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: bold;
+    border: 1px solid var(--purple);
+    transition: .2s;
+}
+
+.button:hover {
+    background: #542fc8;
+    transform: translateY(-2px);
+}
+
+.button-outline {
+    background: white;
+    color: var(--purple);
+    border-color: #d9ccff;
+}
+
+.button-outline:hover {
+    background: var(--light);
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #f2ecff, #fff4ed);
+    padding: 75px 5%;
+}
+
+.hero-container {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 30px;
+    background: #e8dfff;
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.18;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--purple);
+}
+
+.hero p {
+    font-size: 15px;
+    color: var(--gray);
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    border-radius: 23px;
+    box-shadow: 0 20px 45px #17152d17;
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1150px;
+    margin: -25px auto 0;
+    position: relative;
+    padding: 25px;
+    background: white;
+    box-shadow: 0 12px 35px #17152d0c;
+    border-radius: 16px;
+}
+
+.stat {
+    text-align: center;
+    padding: 8px;
+}
+
+.stat h2 {
+    color: var(--purple);
+    font-size: 27px;
+}
+
+.stat p {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 75px 5%;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 40px;
+}
+
+.section-heading h2 {
+    font-size: clamp(28px, 4vw, 38px);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: var(--gray);
+}
+
+.content {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-text h2 {
+    font-size: 31px;
+    margin-bottom: 17px;
+}
+
+.about-text p {
+    font-size: 14px;
+    color: var(--gray);
+    margin-bottom: 18px;
+    line-height: 1.9;
+}
+
+.about-image img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* FEATURE CARDS */
+
+.features {
+    background: var(--light);
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 27px;
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #7046ed12;
+}
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    background: #eee7ff;
+    margin-bottom: 17px;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.9;
+}
+
+/* CATEGORIES */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.category {
+    text-align: center;
+    padding: 28px 12px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    transition: .2s;
+}
+
+.category:hover {
+    border-color: var(--purple);
+    background: #fcfaff;
+    transform: translateY(-4px);
+}
+
+.category .emoji {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.category h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.category p {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+/* LEARNING PROCESS */
+
+.process {
+    background: var(--light);
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.step {
+    background: white;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    padding: 26px;
+}
+
+.step-number {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    background: #eae2ff;
+    color: var(--purple);
+    font-weight: bold;
+    border-radius: 12px;
+    margin-bottom: 17px;
+}
+
+.step h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.step p {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+/* SECURITY */
+
+.security {
+    background: #19162e;
+    color: white;
+}
+
+.security .section-heading p {
+    color: #c3bed5;
+}
+
+.security .tag {
+    background: #352956;
+    color: #d3c3ff;
+}
+
+.security .card {
+    background: #24203c;
+    border-color: #ffffff1c;
+}
+
+.security .card h3 {
+    color: white;
+}
+
+.security .card p {
+    color: #c3bed5;
+}
+
+.security .card-icon {
+    background: #383052;
+}
+
+.notice {
+    max-width: 1050px;
+    margin: 28px auto 0;
+    padding: 20px;
+    background: #ffffff0b;
+    border-left: 4px solid #aa91ff;
+    border-radius: 9px;
+    color: #d8d2e8;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* CTA */
+
+.cta {
+    background: linear-gradient(110deg, #7046ed, #9869f4);
+    text-align: center;
+    padding: 65px 5%;
+    color: white;
+}
+
+.cta h2 {
+    font-size: clamp(27px, 4vw, 38px);
+    margin-bottom: 15px;
+}
+
+.cta p {
+    font-size: 14px;
+    margin-bottom: 25px;
+    color: #f0eaff;
+}
+
+.cta .button {
+    background: white;
+    color: var(--purple);
+    border-color: white;
+}
+
+/* FOOTER */
+
+footer {
+    background: #121124;
+    color: #c6c1d9;
+    padding: 45px 5% 20px;
+}
+
+.footer-grid {
+    max-width: 1250px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 30px;
+}
+
+.footer-logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #a58aff;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.footer-grid h3 {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.footer-grid p,
+.footer-grid a:not(.footer-logo) {
+    font-size: 12px;
+    color: #aaa5c2;
+    line-height: 2;
+}
+
+.footer-grid a:not(.footer-logo) {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.footer-grid a:hover {
+    color: white;
+}
+
+.copyright {
+    max-width: 1250px;
+    margin: auto;
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff1b;
+    font-size: 11px;
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+    .hero-container,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image img {
+        height: 320px;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category-grid,
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 600px) {
+    .nav-container {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    .nav-links {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-bottom: 8px;
+    }
+
+    .nav-container > .button {
+        display: none;
+    }
+
+    .hero {
+        padding-top: 45px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero-image img {
+        height: 250px;
+    }
+
+    .section {
+        padding: 55px 5%;
+    }
+
+    .card-grid,
+    .process-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .stat h2 {
+        font-size: 23px;
+    }
+
+    .footer-grid {
+        gap: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP NAVIGATION -->
+<header class="navbar">
+    <div class="nav-container">
+
+        <!-- This logo opens the separate about.html webpage -->
+        <a class="logo" href="about.html">
+            Learn<span>ify.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="http://localhost:8080/Learnify/online_learning_system.html">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#features">Features</a>
+            <a href="#learning">How It Works</a>
+            <a href="#security">Security</a>
+        </nav>
+
+        <a href="#categories" class="button">
+            Explore Courses →
+        </a>
+
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-container">
+
+        <div>
+            <span class="tag">🚀 ABOUT OUR PLATFORM</span>
+
+            <h1>
+                Welcome to <span>Learnify.</span><br>
+                Your Learning Journey Starts Here.
+            </h1>
+
+            <p>
+                Learnify is an online learning system designed to help
+                students discover courses, learn new technologies,
+                develop practical skills, and study at their own pace.
+                Explore a flexible learning experience built around your goals.
+            </p>
+
+            <a href="#features" class="button">
+                Discover Learnify →
+            </a>
+
+            <a href="#security" class="button button-outline">
+                Our Security
+            </a>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85"
+                alt="Students collaborating while learning">
+        </div>
+
+    </div>
+</section>
+
+<!-- PLATFORM INFORMATION -->
+<div class="stats">
+    <div class="stat">
+        <h2>24/7</h2>
+        <p>Flexible Learning</p>
+    </div>
+    <div class="stat">
+        <h2>4+</h2>
+        <p>Learning Categories</p>
+    </div>
+    <div class="stat">
+        <h2>Anytime</h2>
+        <p>Study at Your Pace</p>
+    </div>
+    <div class="stat">
+        <h2>Secure</h2>
+        <p>Security-Focused Design</p>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section">
+    <div class="content about-grid">
+
+        <div class="about-image">
+            <img
+                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1000&q=85"
+                alt="Students participating in learning">
+        </div>
+
+        <div class="about-text">
+            <span class="tag">ABOUT THE SYSTEM</span>
+
+            <h2>Everything You Need for Online Learning</h2>
+
+            <p>
+                Learnify brings learning resources and course information
+                together in one place. Students can browse categories,
+                review course syllabuses, create an account, and plan
+                their educational journey.
+            </p>
+
+            <p>
+                The platform can be expanded with video lessons,
+                quizzes, assignments, certificates, progress tracking,
+                and instructor dashboards.
+            </p>
+
+            <a href="#features" class="button">Explore Features →</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section features" id="features">
+    <div class="content">
+
+        <div class="section-heading">
+            <span class="tag">PLATFORM FEATURES</span>
+            <h2>What Does Learnify Offer?</h2>
+            <p>Explore the main components of an online learning system.</p>
+        </div>
+
+        <div class="card-grid">
+
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h3>Online Courses</h3>
+                <p>
+                    Browse courses with descriptions, prices, lessons,
+                    syllabuses, and learning objectives.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👤</div>
+                <h3>Student Registration</h3>
+                <p>
+                    Provide a registration interface for students to
+                    create accounts and select courses.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔑</div>
+                <h3>Student Login</h3>
+                <p>
+                    Provide an account login page connected to
+                    server-side authentication.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🎬</div>
+                <h3>Video Lessons</h3>
+                <p>
+                    Add video lectures and learning materials to help
+                    students understand each topic.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">📝</div>
+                <h3>Quizzes and Tests</h3>
+                <p>
+                    Include assessments so learners can practise
+                    concepts and check their understanding.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🏆</div>
+                <h3>Learning Progress</h3>
+                <p>
+                    Add progress tracking, completed lessons, and
+                    certificates when supported by the backend.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+    <div class="content">
+
+        <div class="section-heading">
+            <span class="tag">COURSE CATEGORIES</span>
+            <h2>Choose Your Learning Path</h2>
+            <p>Discover subjects that match your interests and career goals.</p>
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category">
+                <div class="emoji">💻</div>
+                <h3>Web Development</h3>
+                <p>HTML, CSS, JavaScript</p>
+            </div>
+
+            <div class="category">
+                <div class="emoji">📊</div>
+                <h3>Data Science</h3>
+                <p>Python and analytics</p>
+            </div>
+
+            <div class="category">
+                <div class="emoji">🎨</div>
+                <h3>UI/UX Design</h3>
+                <p>Design and prototyping</p>
+            </div>
+
+            <div class="category">
+                <div class="emoji">📱</div>
+                <h3>Mobile Development</h3>
+                <p>Android and applications</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section process" id="learning">
+    <div class="content">
+
+        <div class="section-heading">
+            <span class="tag">HOW IT WORKS</span>
+            <h2>Your Learning Journey in Three Steps</h2>
+            <p>A simple process for discovering and taking courses.</p>
+        </div>
+
+        <div class="process-grid">
+
+            <div class="step">
+                <div class="step-number">01</div>
+                <h3>Create an Account</h3>
+                <p>
+                    Register with your details using the student
+                    registration page.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">02</div>
+                <h3>Select a Course</h3>
+                <p>
+                    Review the course content, instructor, syllabus,
+                    price and learning outcomes.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">03</div>
+                <h3>Start Learning</h3>
+                <p>
+                    Access lessons, complete exercises and track
+                    progress once those features are implemented.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SECURITY -->
+<section class="section security" id="security">
+    <div class="content">
+
+        <div class="section-heading">
+            <span class="tag">🔐 SECURITY & PRIVACY</span>
+            <h2>How Should Learnify Protect Students?</h2>
+            <p>
+                Security is an essential part of a learning platform.
+                These protections must be implemented in the real application.
+            </p>
+        </div>
+
+        <div class="card-grid">
+
+            <div class="card">
+                <div class="card-icon">🔒</div>
+                <h3>Secure Password Storage</h3>
+                <p>
+                    Hash passwords on the server using a suitable
+                    algorithm such as Argon2id or bcrypt.
+                    Never store passwords as plain text.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🌐</div>
+                <h3>HTTPS Encryption</h3>
+                <p>
+                    Use HTTPS to protect information sent between
+                    students' browsers and the learning server.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🛡️</div>
+                <h3>Protected Accounts</h3>
+                <p>
+                    Validate logins on the server, restrict repeated
+                    failed attempts, and protect sessions.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🗄️</div>
+                <h3>Database Security</h3>
+                <p>
+                    Use parameterized SQL queries, least-privilege
+                    database accounts, and protected configuration.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👁️</div>
+                <h3>Student Privacy</h3>
+                <p>
+                    Collect only necessary information and ensure
+                    students can access only the data they are authorized to see.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔄</div>
+                <h3>Password Recovery</h3>
+                <p>
+                    Provide a verified password-reset process with
+                    expiring, single-use reset tokens.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="notice">
+            <strong>Important security note:</strong>
+            This webpage explains security features but does not implement
+            them by itself. A production system requires secure backend
+            authentication, server-side validation, HTTPS, protected
+            sessions, database permissions, and safe password storage.
+            Never put database passwords or secret API keys in frontend code.
+        </div>
+
+    </div>
+</section>
+
+<!-- GET STARTED -->
+<section class="cta">
+    <h2>Ready to Begin Your Learning Journey?</h2>
+    <p>
+        Explore courses, build practical skills and work towards your goals.
+    </p>
+    <a href="index.html#categories" class="button">
+        Explore Courses →
+    </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-grid">
+
+        <div>
+            <a class="footer-logo" href="about.html">Learnify.</a>
+            <p>
+                Empowering students through accessible, flexible,
+                and high-quality online education.
+            </p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="#features">Platform Features</a>
+            <a href="#categories">Categories</a>
+            <a href="#learning">How It Works</a>
+        </div>
+
+        <div>
+            <h3>Security</h3>
+            <a href="#security">Security & Privacy</a>
+            <a href="login.html">Student Login</a>
+            <a href="register.html">Register</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Learnify. All rights reserved.
+    </div>
+</footer>
+
+</body>
+</html>

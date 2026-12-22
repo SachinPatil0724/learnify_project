@@ -1,0 +1,1017 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learnify - Online Courses</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f7f6ff;
+    color: #211744;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 20px #2414500c;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: #7046ed;
+}
+
+.logo span {
+    color: #ff9e56;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #29213f;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #7046ed;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: #7046ed;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #512bc5;
+    transform: translateY(-2px);
+}
+
+/* COURSE SECTION */
+
+.course-section {
+    padding: 55px 5% 75px;
+    min-height: calc(100vh - 80px);
+}
+
+.tag {
+    display: inline-block;
+    background: #e9e1ff;
+    color: #7046ed;
+    border-radius: 30px;
+    padding: 7px 15px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.course-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.course-header h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.course-header p {
+    color: #89849d;
+    font-size: 14px;
+}
+
+.outline-btn {
+    border: 1px solid #d8ceff;
+    background: white;
+    color: #7046ed;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+/* COURSE CARDS */
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.course-card {
+    background: white;
+    border-radius: 19px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px #30205c08;
+    transition: .3s;
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px #30205c14;
+}
+
+.course-image {
+    height: 215px;
+    position: relative;
+    overflow: hidden;
+}
+
+.course-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.course-card:hover .course-image img {
+    transform: scale(1.04);
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: white;
+    color: #7046ed;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.course-info {
+    padding: 20px;
+}
+
+.course-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #89849d;
+    margin-bottom: 12px;
+}
+
+.rating {
+    color: #ff9e24;
+}
+
+.course-info h2 {
+    font-size: 17px;
+    line-height: 1.6;
+    min-height: 54px;
+    margin-bottom: 13px;
+}
+
+.instructor {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #89849d;
+    font-size: 11px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #eeeaf5;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.course-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-top: 16px;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #7046ed;
+}
+
+.old-price {
+    color: #aaa5b8;
+    font-size: 11px;
+    text-decoration: line-through;
+}
+
+.enroll-btn {
+    background: #7046ed;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.enroll-btn:hover {
+    background: #512bc5;
+}
+
+/* COURSE DETAILS MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(19, 14, 39, .72);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 800px;
+    max-height: 92vh;
+    overflow-y: auto;
+    border-radius: 20px;
+    position: relative;
+    animation: appear .25s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-top {
+    height: 230px;
+    position: relative;
+}
+
+.modal-top img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-top::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, #17152d85);
+}
+
+.close-btn {
+    position: absolute;
+    z-index: 2;
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+    color: #211744;
+    font-size: 25px;
+}
+
+.modal-body {
+    padding: 28px;
+}
+
+.modal-category {
+    display: inline-block;
+    color: #7046ed;
+    background: #eee8ff;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.modal-body h2 {
+    font-size: 27px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.modal-description {
+    color: #777187;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.detail-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.detail-stat {
+    padding: 15px 10px;
+    background: #f7f5ff;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.detail-stat strong {
+    display: block;
+    font-size: 15px;
+    color: #7046ed;
+}
+
+.detail-stat span {
+    font-size: 11px;
+    color: #89849d;
+}
+
+.modal-body h3 {
+    font-size: 17px;
+    margin: 22px 0 13px;
+}
+
+.syllabus {
+    list-style: none;
+}
+
+.syllabus li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eeeaf5;
+    font-size: 13px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.syllabus li span {
+    color: #7046ed;
+    font-weight: 700;
+}
+
+.learn-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    list-style: none;
+}
+
+.learn-list li {
+    color: #69637c;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.learn-list li::before {
+    content: "✓ ";
+    color: #7046ed;
+    font-weight: 800;
+}
+
+.modal-instructor {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    background: #faf9ff;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.modal-instructor img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.modal-instructor strong {
+    display: block;
+    font-size: 13px;
+}
+
+.modal-instructor p {
+    color: #89849d;
+    font-size: 11px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 22px;
+    margin-top: 20px;
+    border-top: 1px solid #eeeaf5;
+}
+
+.modal-price {
+    color: #7046ed;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.modal-price del {
+    color: #aaa5b8;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.modal-enroll {
+    border: none;
+    background: #7046ed;
+    color: white;
+    padding: 14px 23px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.modal-enroll:hover {
+    background: #512bc5;
+}
+
+/* FOOTER */
+
+footer {
+    background: #17152d;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 12px;
+}
+
+footer span {
+    color: #ff9e56;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .course-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .navbar > .btn {
+        display: none;
+    }
+
+    .course-section {
+        padding: 35px 5%;
+    }
+
+    .course-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .course-header h1 {
+        font-size: 29px;
+    }
+
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .course-image {
+        height: 230px;
+    }
+
+    .modal {
+        padding: 10px;
+    }
+
+    .modal-top {
+        height: 170px;
+    }
+
+    .modal-body {
+        padding: 20px;
+    }
+
+    .modal-body h2 {
+        font-size: 22px;
+    }
+
+    .detail-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-stat {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 15px;
+    }
+
+    .learn-list {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .modal-enroll {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body id="top">
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <a href="index.html" class="logo">Learn<span>ify.</span></a>
+
+    <nav class="nav-links">
+        <a href="file:///D:/sachin/online%20learning%20system.html">Home</a>
+        <a href="#courses">Categories</a>
+        <a href="#courses">Courses</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <a href="#courses" class="btn">Explore Courses</a>
+</header>
+
+<!-- COURSES -->
+<main class="course-section" id="courses">
+
+    <div class="course-header">
+        <div>
+            <span class="tag">POPULAR COURSES</span>
+            <h1>Explore Our Courses</h1>
+            <p>Learn new skills from industry experts.</p>
+        </div>
+
+        <a href="http://localhost:8080/Learnify/view_categories.html#courses" class="outline-btn">
+            View Categories →
+        </a>
+    </div>
+
+    <div class="course-grid">
+
+        <!-- COURSE 1 -->
+        <article class="course-card">
+            <div class="course-image">
+                <img
+                    src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85"
+                    alt="Web development">
+                <span class="badge">BESTSELLER</span>
+            </div>
+
+            <div class="course-info">
+                <div class="course-meta">
+                    <span>💻 Development</span>
+                    <span class="rating">★ 4.9</span>
+                </div>
+
+                <h2>Complete Web Development Bootcamp</h2>
+
+                <div class="instructor">
+                    <img class="avatar"
+                        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80"
+                        alt="Alex Johnson">
+                    <span>Alex Johnson · 32 Lessons</span>
+                </div>
+
+                <div class="course-bottom">
+                    <div>
+                        <span class="price">₹999</span>
+                        <span class="old-price">₹1,999</span>
+                    </div>
+
+                    <button class="enroll-btn"
+                        onclick="openCourse('web')">
+                        Enroll Now
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- COURSE 2 -->
+        <article class="course-card">
+            <div class="course-image">
+                <img
+                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85"
+                    alt="Java programming">
+                <span class="badge">POPULAR</span>
+            </div>
+
+            <div class="course-info">
+                <div class="course-meta">
+                    <span>☕ Programming</span>
+                    <span class="rating">★ 4.8</span>
+                </div>
+
+                <h2>Java Programming From Beginner to Pro</h2>
+
+                <div class="instructor">
+                    <img class="avatar"
+                        src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80"
+                        alt="David Miller">
+                    <span>David Miller · 28 Lessons</span>
+                </div>
+
+                <div class="course-bottom">
+                    <div>
+                        <span class="price">₹799</span>
+                        <span class="old-price">₹1,499</span>
+                    </div>
+
+                    <button class="enroll-btn"
+                        onclick="openCourse('java')">
+                        Enroll Now
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- COURSE 3 -->
+        <article class="course-card">
+            <div class="course-image">
+                <img
+                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=85"
+                    alt="Data analytics dashboard">
+                <span class="badge">NEW COURSE</span>
+            </div>
+
+            <div class="course-info">
+                <div class="course-meta">
+                    <span>📊 Data Science</span>
+                    <span class="rating">★ 4.7</span>
+                </div>
+
+                <h2>Data Analytics With Python</h2>
+
+                <div class="instructor">
+                    <img class="avatar"
+                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80"
+                        alt="Sarah Wilson">
+                    <span>Sarah Wilson · 24 Lessons</span>
+                </div>
+
+                <div class="course-bottom">
+                    <div>
+                        <span class="price">₹899</span>
+                        <span class="old-price">₹1,699</span>
+                    </div>
+
+                    <button class="enroll-btn"
+                        onclick="openCourse('data')">
+                        Enroll Now
+                    </button>
+                </div>
+            </div>
+        </article>
+
+    </div>
+</main>
+
+<!-- COURSE DETAILS POPUP -->
+<div class="modal" id="courseModal"
+    role="dialog" aria-modal="true"
+    aria-labelledby="modalTitle"
+    onclick="closeOutside(event)">
+
+    <div class="modal-content">
+
+        <div class="modal-top">
+            <img id="modalImage" src="" alt="Course image">
+
+            <button class="close-btn"
+                onclick="closeCourse()"
+                aria-label="Close course details">
+                &times;
+            </button>
+        </div>
+
+        <div class="modal-body">
+
+            <span class="modal-category" id="modalCategory"></span>
+
+            <h2 id="modalTitle"></h2>
+
+            <p class="modal-description" id="modalDescription"></p>
+
+            <div class="detail-stats">
+                <div class="detail-stat">
+                    <strong id="modalDuration"></strong>
+                    <span>Duration</span>
+                </div>
+
+                <div class="detail-stat">
+                    <strong id="modalLessons"></strong>
+                    <span>Lessons</span>
+                </div>
+
+                <div class="detail-stat">
+                    <strong id="modalLevel"></strong>
+                    <span>Level</span>
+                </div>
+            </div>
+
+            <h3>What You Will Learn</h3>
+            <ul class="learn-list" id="modalLearning"></ul>
+
+            <h3>Course Syllabus</h3>
+            <ul class="syllabus" id="modalSyllabus"></ul>
+
+            <div class="modal-instructor">
+                <img id="modalInstructorImage" src="" alt="Instructor">
+
+                <div>
+                    <strong id="modalInstructor"></strong>
+                    <p>Course Instructor</p>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <div>
+                    <div class="modal-price" id="modalPrice"></div>
+                    <span style="font-size:11px;color:#89849d">
+                        One-time course price
+                    </span>
+                </div>
+
+                <button class="modal-enroll"
+                    id="confirmEnroll"
+                    onclick="enrollCourse()">
+                    Enroll in This Course →
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<footer>
+    © 2026 Learn<span>ify.</span> All rights reserved.
+</footer>
+
+<script>
+const courses = {
+    web: {
+        title: "Complete Web Development Bootcamp",
+        category: "WEB DEVELOPMENT",
+        description:
+            "Learn how to create modern, responsive websites from scratch. This course introduces frontend development concepts and guides you through building practical web projects.",
+        image:
+            "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85",
+        instructor: "Alex Johnson",
+        instructorImage:
+            "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80",
+        duration: "8 Weeks",
+        lessons: "32 Lessons",
+        level: "Beginner",
+        price: 999,
+        oldPrice: 1999,
+        learning: [
+            "HTML page structure and forms",
+            "CSS styling and responsive design",
+            "JavaScript fundamentals",
+            "Build practical website projects"
+        ],
+        syllabus: [
+            "Module 1: Introduction to Web Development",
+            "Module 2: HTML Elements and Forms",
+            "Module 3: CSS, Flexbox and Grid",
+            "Module 4: Responsive Web Design",
+            "Module 5: JavaScript Fundamentals",
+            "Module 6: Build and Present a Website"
+        ]
+    },
+
+    java: {
+        title: "Java Programming From Beginner to Pro",
+        category: "JAVA PROGRAMMING",
+        description:
+            "Build a strong foundation in Java programming. Learn object-oriented programming, work with collections and exceptions, and understand how to develop Java applications.",
+        image:
+            "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85",
+        instructor: "David Miller",
+        instructorImage:
+            "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80",
+        duration: "10 Weeks",
+        lessons: "28 Lessons",
+        level: "Beginner",
+        price: 799,
+        oldPrice: 1499,
+        learning: [
+            "Java syntax and data types",
+            "Classes and object-oriented programming",
+            "Inheritance and polymorphism",
+            "Collections and exception handling"
+        ],
+        syllabus: [
+            "Module 1: Introduction to Java",
+            "Module 2: Variables, Data Types and Operators",
+            "Module 3: Conditions and Loops",
+            "Module 4: Classes and Objects",
+            "Module 5: Inheritance and Polymorphism",
+            "Module 6: Collections and Exceptions",
+            "Module 7: Build a Java Project"
+        ]
+    },
+
+    data: {
+        title: "Data Analytics With Python",
+        category: "DATA SCIENCE",
+        description:
+            "Discover how to work with datasets, organize information, analyze trends, and communicate insights using Python and common data analysis libraries.",
+        image:
+            "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85",
+        instructor: "Sarah Wilson",
+        instructorImage:
+            "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80",
+        duration: "6 Weeks",
+        lessons: "24 Lessons",
+        level: "Beginner",
+        price: 899,
+        oldPrice: 1699,
+        learning: [
+            "Python basics for data analysis",
+            "Work with Pandas and NumPy",
+            "Clean and organize datasets",
+            "Create charts and visual reports"
+        ],
+        syllabus: [
+            "Module 1: Introduction to Data Analytics",
+            "Module 2: Python Fundamentals",
+            "Module 3: NumPy and Pandas",
+            "Module 4: Data Cleaning and Preparation",
+            "Module 5: Charts and Visualization",
+            "Module 6: Practical Data Analysis Project"
+        ]
+    }
+};
+
+let selectedCourse = null;
+
+function openCourse(courseId) {
+    const course = courses[courseId];
+
+    if (!course) return;
+
+    selectedCourse = courseId;
+
+    document.getElementById("modalImage").src = course.image;
+    document.getElementById("modalImage").alt = course.title;
+    document.getElementById("modalCategory").textContent = course.category;
+    document.getElementById("modalTitle").textContent = course.title;
+    document.getElementById("modalDescription").textContent = course.description;
+    document.getElementById("modalDuration").textContent = course.duration;
+    document.getElementById("modalLessons").textContent = course.lessons;
+    document.getElementById("modalLevel").textContent = course.level;
+    document.getElementById("modalInstructor").textContent = course.instructor;
+    document.getElementById("modalInstructorImage").src = course.instructorImage;
+
+    document.getElementById("modalPrice").innerHTML =
+        "₹" + course.price + ' <del>₹' + course.oldPrice + '</del>';
+
+    const learningList = document.getElementById("modalLearning");
+    learningList.replaceChildren();
+
+    course.learning.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        learningList.appendChild(li);
+    });
+
+    const syllabusList = document.getElementById("modalSyllabus");
+    syllabusList.replaceChildren();
+
+    course.syllabus.forEach((item, index) => {
+        const li = document.createElement("li");
+        const number = document.createElement("span");
+
+        number.textContent = String(index + 1).padStart(2, "0");
+        li.append(number, document.createTextNode(item));
+        syllabusList.appendChild(li);
+    });
+
+    document.getElementById("courseModal").classList.add("show");
+    document.body.style.overflow = "hidden";
+    document.querySelector(".modal-content").scrollTop = 0;
+    document.querySelector(".close-btn").focus();
+}
+
+function closeCourse() {
+    document.getElementById("courseModal").classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+function closeOutside(event) {
+    if (event.target.id === "courseModal") {
+        closeCourse();
+    }
+}
+
+function enrollCourse() {
+    if (!selectedCourse) return;
+
+    const course = courses[selectedCourse];
+
+    // Demo behavior: direct the student to the registration page.
+    const registerUrl = new URL("register.html", window.location.href);
+    registerUrl.searchParams.set("course", selectedCourse);
+
+    if (confirm(
+        "You selected: " + course.title +
+        "\nCourse price: ₹" + course.price +
+        "\n\nContinue to student registration?"
+    )) {
+        window.location.href = registerUrl.href;
+    }
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeCourse();
+    }
+});
+</script>
+
+</body>
+</html>
